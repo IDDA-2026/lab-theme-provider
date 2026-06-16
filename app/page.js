@@ -1,6 +1,14 @@
+"use client";
+
+import ThemeToggle from "./components/ThemeToggle";
+import { useTheme } from "./context/ThemeContext";
+
 export default function Home() {
+
+  const { theme } = useTheme();
+
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6 text-foreground">
+    <div className={`flex min-h-screen flex-col items-center justify-center bg-background px-6 text-foreground ${theme === "light" ? "" : "dark"}`}>
       <main className="flex w-full max-w-md flex-col items-center gap-8 text-center">
         <div className="flex flex-col items-center gap-3">
           <h1 className="text-3xl font-semibold tracking-tight">
@@ -19,12 +27,7 @@ export default function Home() {
         </div>
 
         {/* This button does nothing yet. Wiring it up is your job. */}
-        <button
-          type="button"
-          className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
-        >
-          Switch to dark mode
-        </button>
+        <ThemeToggle />
       </main>
     </div>
   );
